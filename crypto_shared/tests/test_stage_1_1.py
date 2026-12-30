@@ -518,13 +518,13 @@ class TestStage11StateMachinesAndDocs(unittest.TestCase):
             OrderIntent.model_validate({**base.model_dump(), "status": IntentStatus.REJECTED, "rejection_code": None})
 
     def test_contracts_doc_exists_and_no_legacy_market_snapshot_naming(self):
-        doc_path = Path(r"D:\crypto_shared\CONTRACTS.md")
+        doc_path = Path(__file__).resolve().parent.parent / "CONTRACTS.md"
         self.assertTrue(doc_path.exists())
         doc_text = doc_path.read_text(encoding="utf-8")
         for heading in ("Candle", "Snapshot", "TradeDecision", "OrderIntent", "Position", "ExitEvent", "CostModel", "RiskVerdict", "CycleRecord"):
             self.assertIn(heading, doc_text)
 
-        domain_dir = Path(r"D:\crypto_shared\crypto_core\domain")
+        domain_dir = Path(__file__).resolve().parent.parent / "crypto_core" / "domain"
         for py_file in domain_dir.glob("*.py"):
             src = py_file.read_text(encoding="utf-8")
             self.assertNotIn("market_snapshot", src, py_file.name)

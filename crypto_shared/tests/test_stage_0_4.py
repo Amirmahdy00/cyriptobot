@@ -4,7 +4,7 @@ Covers:
 - Per-bot ports (Swing 18088, Intraday 18098) and Intraday scheduler child timeout config (default 600s)
 - Per-bot temp Xray config path (bot folder in PAPER, isolated under test_root_dir in TEST)
 - Port occupancy refusal and our-child-alive checks in proxy_manager
-- Windows OS-level file locks per bot: clean exit of second instance (DB untouched) & auto-release on crash
+- OS-level file locks per bot: clean exit of second instance (DB untouched) & auto-release on crash
 - Scheduler absolute paths, working directory, and real hung-child timeout
 - Non-crashing reflection failure in both Swing and Intraday cycles (zero tokens, zero network)
 """
@@ -23,46 +23,49 @@ import unittest
 from pathlib import Path
 
 from harness.subprocess_runner import INTRADAY_DIR, PYTHON_EXE, SWING_DIR, intraday_code, swing_code
+from harness.temp_db import TEMP_DB_ROOT
 
-TEST_ROOT = Path(r"D:\crypto_tests")
-TEMP_DB_ROOT = TEST_ROOT / "temp_db"
+TEST_ROOT = TEMP_DB_ROOT.parent
+TESTS_DIR = Path(__file__).resolve().parent
 
 
 class TestStage04ProxyAndPorts(unittest.TestCase):
     def test_per_bot_ports_and_timeout_config(self):
+        sw_missing_env = str(SWING_DIR / ".env.nonexistent")
         sw = swing_code(
-            r"""
+            f"""
             import json
             from pathlib import Path
             from config import load_config
             import proxy_manager
 
-            cfg_test = load_config(overrides={"TRADING_MODE": "TEST"})
+            cfg_test = load_config(overrides={{"TRADING_MODE": "TEST"}})
             assert cfg_test.bot_proxy_port == 18088
             p_test = proxy_manager.get_temp_xray_config_path(cfg_test)
             assert p_test.parent == (cfg_test.test_root_dir / "temp_db").resolve()
             assert p_test.name == "swing_active_xray.json"
 
             cfg_paper = load_config(
-                overrides={"TRADING_MODE": "PAPER", "GEMINI_API_KEY": "dummy_validation_key"},
-                env_file=Path(r"D:\crypto_ai_bot\.env.nonexistent"),
+                overrides={{"TRADING_MODE": "PAPER", "GEMINI_API_KEY": "dummy_validation_key"}},
+                env_file=Path({sw_missing_env!r}),
             )
             assert cfg_paper.bot_proxy_port == 18088
             p_paper = proxy_manager.get_temp_xray_config_path(cfg_paper)
             assert p_paper == (cfg_paper.base_dir / "_active_xray.json").resolve()
-            print("RESULT_JSON:" + json.dumps({"ok": True}))
+            print("RESULT_JSON:" + json.dumps({{"ok": True}}))
             """
         )
         self.assertTrue(sw["ok"])
 
+        intra_missing_env = str(INTRADAY_DIR / ".env.nonexistent")
         intra = intraday_code(
-            r"""
+            f"""
             import json
             from pathlib import Path
             from config import ConfigValidationError, load_config
             import proxy_manager
 
-            cfg_test = load_config(overrides={"TRADING_MODE": "TEST"})
+            cfg_test = load_config(overrides={{"TRADING_MODE": "TEST"}})
             assert cfg_test.bot_proxy_port == 18098
             assert cfg_test.scheduler_child_timeout_sec == 600.0
             p_test = proxy_manager.get_temp_xray_config_path(cfg_test)
@@ -70,8 +73,8 @@ class TestStage04ProxyAndPorts(unittest.TestCase):
             assert p_test.name == "intraday_active_xray.json"
 
             cfg_paper = load_config(
-                overrides={"TRADING_MODE": "PAPER", "GEMINI_API_KEY": "dummy_validation_key"},
-                env_file=Path(r"D:\crypto_intraday_bot\.env.nonexistent"),
+                overrides={{"TRADING_MODE": "PAPER", "GEMINI_API_KEY": "dummy_validation_key"}},
+                env_file=Path({intra_missing_env!r}),
             )
             assert cfg_paper.bot_proxy_port == 18098
             p_paper = proxy_manager.get_temp_xray_config_path(cfg_paper)
@@ -79,17 +82,18 @@ class TestStage04ProxyAndPorts(unittest.TestCase):
 
             for bad in ("0", "-5", "inf", "NaN"):
                 try:
-                    load_config(overrides={"TRADING_MODE": "TEST", "SCHEDULER_CHILD_TIMEOUT_SEC": bad})
-                    raise AssertionError(f"Expected rejection for SCHEDULER_CHILD_TIMEOUT_SEC={bad}")
+                    load_config(overrides={{"TRADING_MODE": "TEST", "SCHEDULER_CHILD_TIMEOUT_SEC": bad}})
+                    raise AssertionError(f"Expected rejection for SCHEDULER_CHILD_TIMEOUT_SEC={{bad}}")
                 except ConfigValidationError:
                     pass
 
-            print("RESULT_JSON:" + json.dumps({"ok": True}))
+            print("RESULT_JSON:" + json.dumps({{"ok": True}}))
             """
         )
         self.assertTrue(intra["ok"])
 
     def test_occupied_port_refused_without_launching_xray_both_bots(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             proxies_dir = Path(tmp) / "proxies"
             proxies_dir.mkdir()
@@ -111,7 +115,7 @@ class TestStage04ProxyAndPorts(unittest.TestCase):
                         res = runner(
                             f"""
                             import json, sys
-                            sys.path.insert(0, r"D:\\crypto_shared\\tests")
+                            sys.path.insert(0, {str(TESTS_DIR)!r})
                             from harness.kill_switch import OfflineGuard
                             from config import load_config
                             import proxy_manager
@@ -154,6 +158,7 @@ class TestStage04ProxyAndPorts(unittest.TestCase):
                 srv.close()
 
     def test_child_alive_required_and_dead_child_not_reused_both_bots(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             proxies_dir = Path(tmp) / "proxies"
             proxies_dir.mkdir()
@@ -176,7 +181,7 @@ class TestStage04ProxyAndPorts(unittest.TestCase):
                         f"""
                         import json, sys
                         from pathlib import Path
-                        sys.path.insert(0, r"D:\\crypto_shared\\tests")
+                        sys.path.insert(0, {str(TESTS_DIR)!r})
                         from harness.kill_switch import OfflineGuard
                         from config import load_config
                         import proxy_manager
@@ -257,6 +262,7 @@ class TestStage04ProxyAndPorts(unittest.TestCase):
                     self.assertTrue(res["ok"])
 
     def test_both_bots_separate_xray_configs_no_collision(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             proxies_dir = Path(tmp) / "proxies"
             proxies_dir.mkdir()
@@ -274,7 +280,7 @@ class TestStage04ProxyAndPorts(unittest.TestCase):
                 res = runner(
                     f"""
                     import json, sys
-                    sys.path.insert(0, r"D:\\crypto_shared\\tests")
+                    sys.path.insert(0, {str(TESTS_DIR)!r})
                     from harness.kill_switch import OfflineGuard
                     from config import load_config
                     import proxy_manager
@@ -367,6 +373,7 @@ class TestStage04FileLocks(unittest.TestCase):
             (SWING_DIR, "run_bot", "swing"),
             (INTRADAY_DIR, "run_intraday", "intraday"),
         )
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         for bot_dir, entry_mod, bot_name in cases:
             with self.subTest(bot=bot_name):
                 with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
@@ -433,6 +440,7 @@ class TestStage04FileLocks(unittest.TestCase):
                     self.assertTrue(payload["acquired"])
 
     def test_scheduler_lock_contention_exits_cleanly(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             db_path = Path(tmp) / "temp_db" / "sched_lock_test.db"
             holder_script = textwrap.dedent(
@@ -528,6 +536,7 @@ class TestStage04FileLocks(unittest.TestCase):
 
 class TestStage04SchedulerAndReflection(unittest.TestCase):
     def test_scheduler_uses_absolute_paths_cwd_and_timeout(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as unrelated_cwd:
             # 1) Verify exact subprocess.run arguments from an unrelated working directory.
             res = intraday_code(
@@ -600,6 +609,7 @@ class TestStage04SchedulerAndReflection(unittest.TestCase):
             self.assertTrue(res_hung["ok"])
 
     def test_reflection_failure_logged_and_cycle_continues_both_bots(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             # 1) Swing: 2 pending closed trades; trade #1 reflection raises, trade #2 succeeds,
             # and full cycle finishes (Agents 1/2/4 + report written).
@@ -609,7 +619,7 @@ class TestStage04SchedulerAndReflection(unittest.TestCase):
                 from contextlib import redirect_stdout
                 from pathlib import Path
                 import pandas as pd
-                sys.path.insert(0, r"D:\\crypto_shared\\tests")
+                sys.path.insert(0, {str(TESTS_DIR)!r})
                 from harness.kill_switch import OfflineGuard
                 from config import load_config
                 import paper_db, run_bot
@@ -675,7 +685,7 @@ class TestStage04SchedulerAndReflection(unittest.TestCase):
                 import io, json, sys
                 from contextlib import redirect_stdout
                 from pathlib import Path
-                sys.path.insert(0, r"D:\\crypto_shared\\tests")
+                sys.path.insert(0, {str(TESTS_DIR)!r})
                 from harness.kill_switch import OfflineGuard
                 from config import load_config
                 import paper_db, run_intraday

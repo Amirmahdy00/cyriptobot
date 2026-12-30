@@ -11,12 +11,12 @@ import tempfile
 import textwrap
 import unittest
 
-PYTHON_EXE = r"D:\crypto_ai_bot\venv\Scripts\python.exe"
-SWING_DIR = Path(r"D:\crypto_ai_bot")
-INTRADAY_DIR = Path(r"D:\crypto_intraday_bot")
-TEST_ROOT = Path(r"D:\crypto_tests")
-TEMP_DB_ROOT = TEST_ROOT / "temp_db"
+from harness.subprocess_runner import INTRADAY_DIR, PYTHON_EXE, SWING_DIR, WORKSPACE_ROOT
+from harness.temp_db import TEMP_DB_ROOT
+
+TEST_ROOT = TEMP_DB_ROOT.parent
 BACKUP_DIR = Path(r"D:\crypto_backups\baseline_0_1")
+CRYPTO_SHARED_DIR = Path(__file__).resolve().parent.parent
 
 
 def run_in_bot_subprocess(
@@ -49,6 +49,11 @@ def run_in_bot_subprocess(
     full_script = preamble + "\n" + textwrap.dedent(code)
     env = os.environ.copy()
     env.setdefault("TRADING_MODE", "TEST")
+    env.setdefault("TEST_ROOT_DIR", str(TEST_ROOT))
+    existing_pp = env.get("PYTHONPATH", "")
+    shared_str = str(CRYPTO_SHARED_DIR)
+    if shared_str not in existing_pp.split(os.pathsep):
+        env["PYTHONPATH"] = f"{shared_str}{os.pathsep}{existing_pp}" if existing_pp else shared_str
     if env_overrides:
         for k, v in env_overrides.items():
             if v is None:
@@ -261,6 +266,13 @@ class TestStage02ConfigValidationAndIsolation(unittest.TestCase):
             (INTRADAY_DIR, SWING_DIR, "intraday"),
         ):
             with self.subTest(bot=bot_name):
+                escape_roots = [str(Path(str(bot_dir)).anchor)]
+                if os.name == "nt":
+                    for win_root in ("D:\\", "C:\\"):
+                        if win_root not in escape_roots:
+                            escape_roots.append(win_root)
+                outside_db = str(WORKSPACE_ROOT / "crypto_shared" / "outside_test_root.db")
+                paper_inside_test_db = str(TEST_ROOT / "paper_inside_test.db")
                 res = run_in_bot_subprocess(
                     bot_dir,
                     f"""
@@ -268,9 +280,7 @@ class TestStage02ConfigValidationAndIsolation(unittest.TestCase):
                     from pathlib import Path
                     from config import ConfigValidationError, load_config
 
-                    escapes = [
-                        "D:\\\\",
-                        "C:\\\\",
+                    escapes = {escape_roots!r} + [
                         {str(bot_dir)!r},
                         {str(other_dir)!r},
                         str(Path({str(bot_dir)!r}).parent),
@@ -289,8 +299,8 @@ class TestStage02ConfigValidationAndIsolation(unittest.TestCase):
                         {{"TRADING_MODE": "TEST", "DATABASE_PATH": str(Path({str(other_dir)!r}) / "test.db")}},
                         {{"TRADING_MODE": "PAPER", "DATABASE_PATH": str(Path({str(other_dir)!r}) / "bot_data.db"), "GEMINI_API_KEY": "dummy_key_for_validation_only"}},
                         {{"TRADING_MODE": "TEST", "DATABASE_PATH": str(Path({str(bot_dir)!r}) / "bot_data.db")}},
-                        {{"TRADING_MODE": "TEST", "DATABASE_PATH": r"D:\\crypto_shared\\outside_test_root.db"}},
-                        {{"TRADING_MODE": "PAPER", "DATABASE_PATH": r"D:\\crypto_tests\\paper_inside_test.db", "GEMINI_API_KEY": "dummy_key_for_validation_only"}},
+                        {{"TRADING_MODE": "TEST", "DATABASE_PATH": {outside_db!r}}},
+                        {{"TRADING_MODE": "PAPER", "DATABASE_PATH": {paper_inside_test_db!r}, "GEMINI_API_KEY": "dummy_key_for_validation_only"}},
                     ]
                     for ov in cross_cases:
                         try:
@@ -305,6 +315,7 @@ class TestStage02ConfigValidationAndIsolation(unittest.TestCase):
                 self.assertTrue(res["ok"])
 
     def test_test_mode_skips_dotenv_and_masks_secrets_and_unenforced_labels(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             fixture_env = Path(tmp) / "fixture.env"
             sentinel_key = "SENTINEL_GEMINI_KEY_SHOULD_NEVER_LEAK_88421"
@@ -400,6 +411,7 @@ class TestStage02ConfigValidationAndIsolation(unittest.TestCase):
 
 class TestStage02BehavioralWiring(unittest.TestCase):
     def test_swing_paper_db_and_risk_engine_wiring(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             db_path = Path(tmp) / "swing_beh.db"
             res = run_in_bot_subprocess(
@@ -486,6 +498,7 @@ class TestStage02BehavioralWiring(unittest.TestCase):
             self.assertTrue(res["ok"])
 
     def test_intraday_paper_db_fees_and_risk_engine_wiring(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             db_path = Path(tmp) / "intraday_beh.db"
             res = run_in_bot_subprocess(
@@ -534,7 +547,6 @@ class TestStage02BehavioralWiring(unittest.TestCase):
                 }}
                 ok_low, _ = risk_engine.execute_buy_with_risk_guard("BTC/USDT", 74, "t", snap, None, cfg=cfg)
                 assert not ok_low
-
                 ok1, _ = risk_engine.execute_buy_with_risk_guard("BTC/USDT", 75, "t", snap, None, cfg=cfg)
                 assert ok1
                 ok2, _ = risk_engine.execute_buy_with_risk_guard("ETH/USDT", 90, "t", snap, None, cfg=cfg)
@@ -565,6 +577,7 @@ class TestStage02BehavioralWiring(unittest.TestCase):
             self.assertTrue(res["ok"])
 
     def test_llm_client_and_proxy_manager_wiring_both_bots(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             proxies_dir = Path(tmp) / "proxies"
             proxies_dir.mkdir()
@@ -771,6 +784,7 @@ class TestStage02BehavioralWiring(unittest.TestCase):
         self.assertTrue(res_swing["ok"])
 
         # Intraday market_data
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             res_intra = run_in_bot_subprocess(
                 INTRADAY_DIR,
@@ -844,6 +858,7 @@ class TestStage02BehavioralWiring(unittest.TestCase):
             self.assertTrue(res_intra["ok"])
 
     def test_entry_scripts_import_cleanly_and_wire_cfg(self):
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             # 1) Swing run_bot.py (run_phase1.py moved to backup in Stage 0.5)
             res_sw = run_in_bot_subprocess(
@@ -954,12 +969,18 @@ class TestStage02BehavioralWiring(unittest.TestCase):
 
 
 class TestStage02BaselineBackups(unittest.TestCase):
+    @unittest.skipUnless(
+        (BACKUP_DIR / "swing_bot_data.sqlite.bak").exists()
+        and (BACKUP_DIR / "intraday_bot_data.sqlite.bak").exists(),
+        "Local backup artifacts not present in CI",
+    )
     def test_baseline_0_1_backup_copies_integrity_and_counts(self):
         expected = {
             "swing_bot_data.sqlite.bak": {"trades": 0, "wallet": 1, "decision_logs": 2},
             "intraday_bot_data.sqlite.bak": {"trades": 0, "wallet": 1, "decision_logs": 3},
         }
         from contextlib import closing
+        TEMP_DB_ROOT.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=str(TEMP_DB_ROOT)) as tmp:
             for fname, counts in expected.items():
                 src = BACKUP_DIR / fname

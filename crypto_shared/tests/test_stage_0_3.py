@@ -14,7 +14,8 @@ import subprocess
 import types
 import unittest
 from datetime import timezone
-from pathlib import Path
+
+from crypto_core.paths import resolve_default_test_root
 
 from harness.clock import FixedClock, patch_config_clock, patch_module_datetime
 from harness.fake_llm import FakeLLMClient, FakeLLMError, VALID_OUTCOMES
@@ -48,8 +49,8 @@ from harness.subprocess_runner import (
 )
 from harness.temp_db import TEMP_DB_ROOT, TempDB
 
-REAL_SWING_ENV = Path(r"D:\crypto_ai_bot\.env")
-REAL_INTRADAY_ENV = Path(r"D:\crypto_intraday_bot\.env")
+REAL_SWING_ENV = SWING_DIR / ".env"
+REAL_INTRADAY_ENV = INTRADAY_DIR / ".env"
 
 
 class TestKillSwitchNetwork(unittest.TestCase):
@@ -327,7 +328,7 @@ class TestFixtures(unittest.TestCase):
 
 
 class TestTempDB(unittest.TestCase):
-    r"""Fresh temporary databases live strictly under D:\crypto_tests\temp_db\."""
+    r"""Fresh temporary databases live strictly under TEMP_DB_ROOT."""
 
     def test_temp_db_isolated_and_cleaned(self):
         with TempDB(prefix="t1") as path_a:
@@ -354,7 +355,7 @@ class TestTempDB(unittest.TestCase):
             self.assertFalse(sidecar.exists())
 
     def test_temp_db_root_precedence(self):
-        self.assertTrue(TEMP_DB_ROOT == Path(r"D:\crypto_tests\temp_db"))
+        self.assertEqual(TEMP_DB_ROOT, resolve_default_test_root() / "temp_db")
 
 
 class TestSubprocessRunner(unittest.TestCase):
@@ -392,19 +393,19 @@ class TestLLMClientAuthErrorBehavior(unittest.TestCase):
     """
 
     def test_auth_error_loops_over_models_with_sleep(self):
-        code = r"""
+        code = f"""
         import json
         from config import load_config, reset_config_cache
         import llm_client
         from pydantic import BaseModel
 
         reset_config_cache()
-        cfg = load_config(overrides={"TRADING_MODE": "TEST", "TEST_ROOT_DIR": r"D:\crypto_tests\temp_db"})
+        cfg = load_config(overrides={{"TRADING_MODE": "TEST", "TEST_ROOT_DIR": {str(TEMP_DB_ROOT)!r}}})
 
         class Out(BaseModel):
             ok: int
 
-        captured = {"calls": [], "sleeps": []}
+        captured = {{"calls": [], "sleeps": []}}
 
         class FakeModels:
             def generate_content(self, model, contents, config):
