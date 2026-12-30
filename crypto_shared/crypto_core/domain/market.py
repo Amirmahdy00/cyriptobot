@@ -63,7 +63,7 @@ class TimeframeFeatures(ContractBaseModel):
 
 
 class Snapshot(ContractBaseModel):
-    """Immutable per-symbol market snapshot (replaces legacy `market_snapshot`)."""
+    """Immutable per-symbol canonical snapshot replacing legacy naming."""
 
     snapshot_id: NonEmptyStr
     bot_type: BotType

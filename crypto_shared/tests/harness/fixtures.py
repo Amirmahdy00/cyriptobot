@@ -1,6 +1,6 @@
 r"""Deterministic offline fixtures for Stage 0.3 tests.
 
-Files live under D:\crypto_shared\tests\fixtures\:
+Files live under `crypto_shared/tests/fixtures/`:
     swing_ohlcv_1d.json        - 140 daily OHLCV bars (BTC/USDT), seeded random walk
     intraday_ohlcv_15m.json    - 200 15-minute OHLCV bars
     intraday_ohlcv_1h.json     - 200 1-hour OHLCV bars
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
-FIXTURES_DIR = Path(r"D:\crypto_shared\tests\fixtures")
+FIXTURES_DIR = Path(__file__).resolve().parent.parent / "fixtures"
 
 SWING_OHLCV_1D = "swing_ohlcv_1d.json"
 INTRADAY_OHLCV_15M = "intraday_ohlcv_15m.json"

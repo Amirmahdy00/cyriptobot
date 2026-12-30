@@ -20,10 +20,15 @@ from pathlib import Path
 from typing import Callable, Optional
 from urllib.parse import unquote, urlparse
 
-SWING_PAPER_DB = Path(r"D:\crypto_ai_bot\bot_data.db").resolve()
-INTRADAY_PAPER_DB = Path(r"D:\crypto_intraday_bot\bot_data.db").resolve()
+from crypto_core.paths import resolve_workspace_root
+
+WORKSPACE_ROOT = resolve_workspace_root()
+SWING_DIR = (WORKSPACE_ROOT / "crypto_ai_bot").resolve()
+INTRADAY_DIR = (WORKSPACE_ROOT / "crypto_intraday_bot").resolve()
+SWING_PAPER_DB = (SWING_DIR / "bot_data.db").resolve()
+INTRADAY_PAPER_DB = (INTRADAY_DIR / "bot_data.db").resolve()
 REAL_PAPER_DBS = (SWING_PAPER_DB, INTRADAY_PAPER_DB)
-BOT_DIRS = (Path(r"D:\crypto_ai_bot").resolve(), Path(r"D:\crypto_intraday_bot").resolve())
+BOT_DIRS = (SWING_DIR, INTRADAY_DIR)
 LOOPBACK_HOSTS = ("127.0.0.1", "::1", "localhost")
 
 

@@ -11,6 +11,8 @@ from dotenv import dotenv_values
 from crypto_core.paths import (
     assert_safe_database_path,
     resolve_database_path,
+    resolve_default_proxies_dir,
+    resolve_default_test_root,
     resolve_news_cache_path,
     resolve_report_path,
     validate_test_root_dir,
@@ -340,7 +342,7 @@ def load_config(
 
     bot_type = _get_str(env, "BOT_TYPE", profile.bot_type).lower()
     trading_mode = _get_str(env, "TRADING_MODE", "PAPER").upper()
-    test_root_dir = Path(_get_str(env, "TEST_ROOT_DIR", r"D:\crypto_tests")).resolve()
+    test_root_dir = Path(_get_str(env, "TEST_ROOT_DIR", str(resolve_default_test_root()))).resolve()
 
     database_path = resolve_database_path(
         env.get("DATABASE_PATH", ""),
@@ -352,7 +354,7 @@ def load_config(
     report_path = resolve_report_path(trading_mode, profile.bot_type, resolved_base_dir, test_root_dir)
     news_cache_path = resolve_news_cache_path(trading_mode, profile.bot_type, resolved_base_dir, test_root_dir)
 
-    proxies_dir = Path(_get_str(env, "PROXIES_DIR", r"D:\crypto_proxies")).resolve()
+    proxies_dir = Path(_get_str(env, "PROXIES_DIR", str(resolve_default_proxies_dir()))).resolve()
     xray_exe_path = Path(_get_str(env, "XRAY_EXE_PATH", str(proxies_dir / "xray.exe"))).resolve()
 
     cfg = BotConfig(

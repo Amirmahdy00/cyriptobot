@@ -2,7 +2,46 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
+import tempfile
+
+_WINDOWS_CANONICAL_ROOT = Path("D:\\")
+_WINDOWS_CANONICAL_PRIMARY_DIR = Path(r"D:\crypto_ai_bot")
+_WINDOWS_CANONICAL_TEST_ROOT = Path(r"D:\crypto_tests")
+_WINDOWS_CANONICAL_PROXIES_DIR = Path(r"D:\crypto_proxies")
+
+
+def is_canonical_windows_layout() -> bool:
+    """Return True when running on the canonical D:\\ Windows workspace layout."""
+    return (
+        not os.environ.get("CRYPTO_WORKSPACE_ROOT", "").strip()
+        and _WINDOWS_CANONICAL_PRIMARY_DIR.exists()
+    )
+
+
+def resolve_workspace_root() -> Path:
+    """Resolve the workspace root directory containing both bot folders and crypto_shared."""
+    override = os.environ.get("CRYPTO_WORKSPACE_ROOT", "").strip()
+    if override:
+        return Path(override).resolve()
+    if _WINDOWS_CANONICAL_PRIMARY_DIR.exists():
+        return _WINDOWS_CANONICAL_ROOT.resolve()
+    return Path(__file__).resolve().parents[2]
+
+
+def resolve_default_test_root() -> Path:
+    """Resolve the default disposable TEST root directory."""
+    if is_canonical_windows_layout():
+        return _WINDOWS_CANONICAL_TEST_ROOT.resolve()
+    return (Path(tempfile.gettempdir()) / "crypto_tests").resolve()
+
+
+def resolve_default_proxies_dir() -> Path:
+    """Resolve the default proxies directory."""
+    if is_canonical_windows_layout():
+        return _WINDOWS_CANONICAL_PROXIES_DIR.resolve()
+    return (resolve_workspace_root() / "crypto_proxies").resolve()
 
 
 def validate_test_root_dir(

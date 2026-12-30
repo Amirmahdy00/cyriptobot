@@ -1,4 +1,4 @@
-**Current state:** Phase 0 (0.1–0.5) is complete. 1.1 is next. Mode is PAPER only. Trades: 0 in both bots.
+**Current state:** Phase 0 (0.1–0.5) and Stage 1.1 are complete. 1.2 is next. Mode is PAPER only. Trades: 0 in both bots.
 
 **Open 0.2 wrap-up (completed)**
 - [x] Verify the 0.1 backups open and pass integrity check
@@ -16,8 +16,8 @@
 - [x] 0.3 Offline test harness
 - [x] 0.4 Safety hotfixes
 - [x] 0.5 Shared core extraction
-- [ ] 1.1 Domain contracts (**next**)
-- [ ] 1.2 Schema and repository
+- [x] 1.1 Domain contracts
+- [ ] 1.2 Schema and repository (**next**)
 - [ ] 1.3 Market data validation
 - [ ] 1.4 Indicators and snapshot
 - [ ] 2.1 Cost model
@@ -47,6 +47,6 @@
 - [ ] 8.2 Forward paper campaign
 - [ ] 8.3 Live readiness audit (**Gate C**; LIVE remains disabled)
 
-**Totals:** 9 phases (0–8), 35 stages, 5 completed, 30 remaining.
+**Totals:** 9 phases (0–8), 35 stages, 6 completed, 29 remaining.
 
 **Until 2.3 is done:** treat paper results as unreliable, because exits between runs are missed and costs are incomplete.

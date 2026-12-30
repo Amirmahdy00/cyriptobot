@@ -5,6 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from crypto_core.paths import resolve_workspace_root
+
+_WORKSPACE_ROOT = resolve_workspace_root()
+_SWING_DIR = (_WORKSPACE_ROOT / "crypto_ai_bot").resolve()
+_INTRADAY_DIR = (_WORKSPACE_ROOT / "crypto_intraday_bot").resolve()
+
 
 @dataclass(frozen=True)
 class BotProfile:
@@ -57,8 +63,8 @@ class BotProfile:
 
 SWING_PROFILE = BotProfile(
     bot_type="swing",
-    default_base_dir=Path(r"D:\crypto_ai_bot").resolve(),
-    other_bot_dir=Path(r"D:\crypto_intraday_bot").resolve(),
+    default_base_dir=_SWING_DIR,
+    other_bot_dir=_INTRADAY_DIR,
     unenforced_fields=(
         "max_portfolio_risk_pct",
         "entry_slippage_rate",
@@ -113,8 +119,8 @@ SWING_PROFILE = BotProfile(
 
 INTRADAY_PROFILE = BotProfile(
     bot_type="intraday",
-    default_base_dir=Path(r"D:\crypto_intraday_bot").resolve(),
-    other_bot_dir=Path(r"D:\crypto_ai_bot").resolve(),
+    default_base_dir=_INTRADAY_DIR,
+    other_bot_dir=_SWING_DIR,
     unenforced_fields=(
         "max_portfolio_risk_pct",
         "entry_slippage_rate",

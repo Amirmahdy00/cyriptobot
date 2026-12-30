@@ -24,14 +24,16 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, r"D:\crypto_shared\tests")
+TESTS_DIR = Path(__file__).resolve().parent.parent
+if str(TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(TESTS_DIR))
 
 from harness.subprocess_runner import intraday_code
-from harness.temp_db import TempDB
+from harness.temp_db import TEMP_DB_ROOT, TempDB
 
 OVERRIDES = {
     "TRADING_MODE": "TEST",
-    "TEST_ROOT_DIR": r"D:\crypto_tests\temp_db",
+    "TEST_ROOT_DIR": str(TEMP_DB_ROOT),
     "INITIAL_BALANCE_USDT": "1000.0",
     "MAX_OPEN_POSITIONS": "2",
     "MAX_POSITION_PCT": "0.35",
@@ -56,7 +58,7 @@ def intraday_run(code: str, db_path: Path | None = None, **extra):
     overrides.update({k: str(v) for k, v in extra.items()})
     header = (
         "import sys\n"
-        "sys.path.insert(0, r'D:\\crypto_shared\\tests')\n"
+        f"sys.path.insert(0, {str(TESTS_DIR)!r})\n"
         f"OVERRIDES = {overrides!r}\n"
     )
     env_overrides = {
