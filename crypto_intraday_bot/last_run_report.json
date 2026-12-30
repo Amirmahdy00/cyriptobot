@@ -1,0 +1,31 @@
+{
+  "cash_usdt": 1000.0,
+  "equity_usdt": 1000.0,
+  "open_trades": [],
+  "gatekeeper_reasons": [],
+  "agent1_news": {
+    "model": "gemma-4-26b-a4b-it",
+    "sentiment": "bearish",
+    "macro_risk_alert": true,
+    "key_headline_en": "Extreme Fear in Crypto: Record $10B Thefts and Bearish Long-term Outlook",
+    "summary_fa": "بازار کریپتو در وضعیت ترس شدید (شاخص ۱۲) قرار دارد. اخبار نگران‌کننده‌ای از جمله سرقت بی‌سابقه ۱۰ میلیارد دلاری، فشار نظارتی SEC بر پروتکل‌های وام‌دهی، و پیش‌بینی‌های منفی برای روند بیت‌کوین در سال‌های آینده منتشر شده است که نشان‌دهنده افزایش ریسک‌های سیستماتیک و نوسانات بازار است."
+  },
+  "agent2_analyst": {
+    "model": "gemini-3.5-flash-lite",
+    "setup_quality": "weak_no_trade",
+    "bias": "neutral",
+    "best_candidate": null,
+    "note_en": "Despite bullish intraday trends, macro risk alert and extreme fear sentiment advise avoiding new long setups.",
+    "note_fa": "علیرغم روندهای صعودی درون‌روزی، هشدار ریسک کلان و احساسات ترس شدید توصیه می‌کنند از پلتفرم‌های خرید جدید اجتناب شود."
+  },
+  "memories": [],
+  "agent4_decision": {
+    "model": "gemini-3.5-flash-lite",
+    "action": "HOLD",
+    "target_symbol": null,
+    "confidence": 95,
+    "reasoning_en": "Macro risk alert, extreme fear sentiment, and weak setup quality advise against entering any new long positions.",
+    "reasoning_fa": "هشدار ریسک کلان، احساسات ترس شدید و کیفیت ضعیف پوزیشن، ورود به هرگونه موقعیت خرید جدید را منع می‌کند."
+  },
+  "execution": "No trade executed (HOLD)."
+}

@@ -1,0 +1,74 @@
+{
+  "wallet_usdt": 1000.0,
+  "market_snapshot": {
+    "BTC/USDT": {
+      "exchange_source": "kucoin",
+      "price": 43913.5,
+      "ema20": 50498.41,
+      "ema50": 59564.22,
+      "rsi14": 27.0,
+      "atr14": 3183.79,
+      "atr_percent": 7.25,
+      "change_7d_pct": -12.92,
+      "change_14d_pct": -25.49,
+      "trend_ema": "bearish"
+    },
+    "ETH/USDT": {
+      "exchange_source": "kucoin",
+      "price": 1354.49,
+      "ema20": 1509.52,
+      "ema50": 1756.41,
+      "rsi14": 29.24,
+      "atr14": 100.1,
+      "atr_percent": 7.39,
+      "change_7d_pct": -10.33,
+      "change_14d_pct": -17.77,
+      "trend_ema": "bearish"
+    },
+    "SOL/USDT": {
+      "exchange_source": "kucoin",
+      "price": 54.02,
+      "ema20": 61.73,
+      "ema50": 72.99,
+      "rsi14": 27.69,
+      "atr14": 4.15,
+      "atr_percent": 7.68,
+      "change_7d_pct": -13.39,
+      "change_14d_pct": -23.42,
+      "trend_ema": "bearish"
+    }
+  },
+  "fear_and_greed": {
+    "value": 6,
+    "classification": "Extreme Fear"
+  },
+  "used_model": "gemini-3.5-flash-lite",
+  "verified_news": {
+    "overall_sentiment": "bearish",
+    "macro_risk_alert": true,
+    "filtered_noise_count": 14,
+    "key_events": [
+      {
+        "asset": "BTC",
+        "impact": "negative",
+        "credibility": "high",
+        "summary_en": "Bitcoin sinks below $43K amid heavy institutional ETF outflows totaling $780M and rising macro rate hike pressures.",
+        "summary_fa": "بیت کوین به دلیل خروج سنگین سرمایه ۷۸۰ میلیون دلاری از صندوق‌های قابل معامله و فشارهای کلان برای افزایش نرخ بهره، به زیر ۴۳ هزار دلار سقوط کرد."
+      },
+      {
+        "asset": "MACRO",
+        "impact": "volatility_risk",
+        "credibility": "high",
+        "summary_en": "Extreme fear grips the crypto market as sentiment drops to 6, with $40K downside crash bets surging.",
+        "summary_fa": "با افت شاخص احساسات به عدد ۶، ترس شدید بازار رمزارز را فرا گرفته و شرط‌بندی‌ها روی سقوط به ۴۰ هزار دلار افزایش یافته است."
+      },
+      {
+        "asset": "ETH",
+        "impact": "neutral",
+        "credibility": "high",
+        "summary_en": "Ethereum developers progress on Glamsterdam and post-quantum signature testing to handle future network costs.",
+        "summary_fa": "توسعه‌دهندگان اتریوم در حال پیشبرد ارتقای گلامستردام و تست امضاهای مقاوم در برابر کوانتوم برای مدیریت هزینه‌های شبکه هستند."
+      }
+    ]
+  }
+}

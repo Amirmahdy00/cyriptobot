@@ -1,0 +1,83 @@
+{
+  "cash_usdt": 1000.0,
+  "total_equity_usdt": 1000.0,
+  "open_trades": [],
+  "auto_closed": [],
+  "new_lessons": [],
+  "agent1_news": {
+    "model": "gemini-3.5-flash-lite",
+    "overall_sentiment": "bearish",
+    "macro_risk_alert": true,
+    "key_events": [
+      {
+        "asset": "BTC",
+        "impact": "negative",
+        "credibility": "high",
+        "summary_en": "Block admits criminal AML violations and agrees to a $964 million penalty and forfeiture over Cash App compliance failures.",
+        "summary_fa": "شرکت بلاک به تخلفات ضد پولشویی اعتراف کرد و جریمه ۹۶۴ میلیون دلاری مربوط به کش اپ را پذیرفت."
+      },
+      {
+        "asset": "USDT",
+        "impact": "volatility_risk",
+        "credibility": "high",
+        "summary_en": "Tether destroys $474 million in Iran-linked USDT following a US court authorization for liquidation.",
+        "summary_fa": "شرکت تتر ۴۷۴ میلیون دلار تتر مرتبط با ایران را پس از دستور دادگاه ایالات متحده مسدود و نابود کرد."
+      },
+      {
+        "asset": "BTC",
+        "impact": "negative",
+        "credibility": "high",
+        "summary_en": "Global macro pressures intensify as the US dollar surges to a 21-month high and extreme fear dominates sentiment.",
+        "summary_fa": "فشارهای کلان اقتصادی با صعود شاخص دلار به بالاترین سطح ۲۱ ماهه و حاکمیت ترس شدید بر بازار تشدید شد."
+      },
+      {
+        "asset": "ETH",
+        "impact": "neutral",
+        "credibility": "high",
+        "summary_en": "Ethereum drops 23 proposals from the Hegotá upgrade to shift focus toward quantum defense mechanisms.",
+        "summary_fa": "اتریوم ۲۳ پیشنهاد را از بروزرسانی هگوتا حذف کرد تا تمرکز خود را به مکانیزم‌های دفاعی در برابر رایانه‌های کوانتومی معطوف کند."
+      },
+      {
+        "asset": "BTC",
+        "impact": "negative",
+        "credibility": "medium",
+        "summary_en": "Chainalysis reports that crypto thefts topped a record $10 billion in 2026, with North Korea linked to the vast majority.",
+        "summary_fa": "گزارش چین‌آنالیسیس نشان می‌دهد سرقت‌های کریپتو در سال ۲۰۲۶ از مرز رکورد ۱۰ میلیارد دلار عبور کرده است."
+      }
+    ]
+  },
+  "agent2_analyst": {
+    "model": "gemini-3.5-flash-lite",
+    "market_bias": "bearish",
+    "volatility_state": "high",
+    "assets": [
+      {
+        "symbol": "BTC/USDT",
+        "regime": "oversold_bounce_watch",
+        "note_en": "Price remains below key EMAs with a bearish trend and RSI near 38, signaling high sensitivity to macro pressures and extreme fear."
+      },
+      {
+        "symbol": "ETH/USDT",
+        "regime": "range",
+        "note_en": "Exhibiting short-term recovery with a 7-day gain of 7.41 percent, but overall trend remains constrained below the 50-day EMA."
+      },
+      {
+        "symbol": "SOL/USDT",
+        "regime": "range",
+        "note_en": "Consolidating near recent levels with RSI at 42.83, reflecting balanced neutral momentum amid broad market headwinds."
+      }
+    ],
+    "summary_en": "Market structure reflects a bearish bias and high volatility driven by extreme fear, strong macro headwinds, and regulatory penalties. While some assets show short-term recovery attempts, prices predominantly remain below key moving averages.",
+    "summary_fa": "ساختار بازار نشان دهنده سویه نزولی و نوسان بالا است که تحت تاثیر ترس شدید، بادهای مخالف کلان اقتصادی و جرایم نظارتی شکل گرفته است. در حالی که برخی دارایی ها تلاش برای بهبودی کوتاه مدت نشان می دهند، قیمت ها کماکان در زیر میانگین های متحرک کلیدی قرار دارند."
+  },
+  "memories_used": [],
+  "agent4_decision": {
+    "model": "gemini-4-hydrogen",
+    "action": "HOLD",
+    "target_symbol": null,
+    "confidence": 85,
+    "reasoning_en": "Market bias and verified news sentiment are bearish with high volatility and an active macro risk alert driven by a 21-month high US dollar, regulatory penalties, and extreme fear. Since all major assets remain constrained below key moving averages without a compelling reward-to-risk setup for a 1-2 week long swing, capital preservation via HOLD is the optimal strategy.",
+    "reasoning_fa": "سویه کلی بازار و اخبار تایید شده نزولی است و نوسانات بالا به همراه هشدار ریسک کلان اقتصادی ناشی از اوج ۲۱ ماهه شاخص دلار، جرایم نظارتی و ترس شدید بر بازار حاکم است. با توجه به قرار داشتن دارایی‌های اصلی زیر میانگین‌های متحرک کلیدی و نبود موقعیت با نسبت ریسک به ریوارد جذاب برای نوسان‌گیری ۱ تا ۲ هفته‌ای، حفظ سرمایه و انتخاب گزینه صبر بهترین استراتژی است."
+  },
+  "execution": "No trade executed (HOLD)."
+}

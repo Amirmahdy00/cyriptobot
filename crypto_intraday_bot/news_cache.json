@@ -1,0 +1,89 @@
+{
+  "fetched_ts": 1797687241.678754,
+  "fng": {
+    "value": 12,
+    "classification": "Extreme Fear"
+  },
+  "news": [
+    {
+      "source": "GoogleNews-Crypto",
+      "title": "Will Bitcoin Crash in 2027? What the Data Says. - The Motley Fool",
+      "summary": "Will Bitcoin Crash in 2027? What the Data Says. The Motley Fool"
+    },
+    {
+      "source": "GoogleNews-Crypto",
+      "title": "Bitcoin likely to remain subdued next year after a painful 2026 - Reuters",
+      "summary": "Bitcoin likely to remain subdued next year after a painful 2026 Reuters"
+    },
+    {
+      "source": "GoogleNews-Crypto",
+      "title": "Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts - CoinDesk",
+      "summary": "Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts CoinDesk"
+    },
+    {
+      "source": "GoogleNews-Crypto",
+      "title": "Bitcoin Would Need an 89% Gain in 2027 Just to Erase Its 2026 Loss - Nasdaq",
+      "summary": "Bitcoin Would Need an 89% Gain in 2027 Just to Erase Its 2026 Loss Nasdaq"
+    },
+    {
+      "source": "GoogleNews-Macro",
+      "title": "Balchunas Likens Bitcoin ETF Slump to QQQ in 2002 as Fed Rattles Stocks - BeInCrypto",
+      "summary": "Balchunas Likens Bitcoin ETF Slump to QQQ in 2002 as Fed Rattles Stocks BeInCrypto"
+    },
+    {
+      "source": "GoogleNews-Macro",
+      "title": "Balchunas Likens Bitcoin ETF Slump to QQQ in 2002 as Fed Rattles Stocks - Yahoo Finance",
+      "summary": "Balchunas Likens Bitcoin ETF Slump to QQQ in 2002 as Fed Rattles Stocks Yahoo Finance"
+    },
+    {
+      "source": "GoogleNews-Macro",
+      "title": "Bitcoin's 2027 recovery may hinge on quantum-proof upgrades and ETF inflows, experts say - FXStreet",
+      "summary": "Bitcoin's 2027 recovery may hinge on quantum-proof upgrades and ETF inflows, experts say FXStreet"
+    },
+    {
+      "source": "GoogleNews-Macro",
+      "title": "IBIT Price Forecast — NASDAQ:IBIT ($25.35) $27.40 Upside Target as Bitcoin ETF Outflows Slow 68% - TradingNEWS",
+      "summary": "IBIT Price Forecast — NASDAQ:IBIT ($25.35) $27.40 Upside Target as Bitcoin ETF Outflows Slow 68% TradingNEWS"
+    },
+    {
+      "source": "Decrypt",
+      "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
+      "summary": "Chainalysis says more than $10 billion was stolen this year, over double 2025, with North Korea behind about 86% of it and attackers increasingly hunting the ri"
+    },
+    {
+      "source": "Decrypt",
+      "title": "13 Years Ago, a Bitcoin Meme Was Born: Who Is Still HODLing?",
+      "summary": "One drunken typo became a philosophy for Bitcoin investors. Thirteen years later, the strategy has paid off handsomely for early hodlers."
+    },
+    {
+      "source": "Decrypt",
+      "title": "Coinbase Drops Identity Verification Provider After Customer Data Breach",
+      "summary": "Coinbase says customer funds remain secure, but it has stopped sharing information with the identity verification company after a security breach affected an un"
+    },
+    {
+      "source": "Decrypt",
+      "title": "Bitcoin Whale Moves $23 Million in BTC After 15 Years of Dormancy",
+      "summary": "The coins were worth just over $4,000 in 2011. The transfer comes amid a wave of activity among early Bitcoin holders, but there's no evidence the whale actuall"
+    },
+    {
+      "source": "CryptoSlate",
+      "title": "Why Evernorth needed 20 million more XRP just to stand still",
+      "summary": "Anyone holding 100 shares of Evernorth when the company completed its public merger in October held an indirect claim on roughly 607 XRP inside its corporate tr"
+    },
+    {
+      "source": "CryptoSlate",
+      "title": "SEC staff’s new crypto lending position puts Aave and Morpho’s control over yields in focus",
+      "summary": "Aave’s proposed rate changes and Morpho Blue’s fee switch show how pool administrators can reshape returns after users deposit. Read the full story on CryptoSla"
+    },
+    {
+      "source": "CryptoSlate",
+      "title": "Tether destroys $474 million in Iran-linked USDT after US court authorizes liquidation",
+      "summary": "A nearly matching amount reached a wallet tagged Bitfinex minutes later, and payment to judgment creditors remains unconfirmed. Read the full story on CryptoSla"
+    },
+    {
+      "source": "CryptoSlate",
+      "title": "Russia could reverse months of USDT tax charges under new legislation",
+      "summary": "Qualifying sales could be exempt back to Sept. 1 once the law is officially published, with any VAT adjustment depending on the transaction. Read the full story"
+    }
+  ]
+}
